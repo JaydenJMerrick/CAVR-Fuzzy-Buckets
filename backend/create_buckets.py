@@ -44,7 +44,7 @@ groupings = [
                ["microwave"]],
 
                ["Building Manager",
-                ["bm", "Building Manager", "room unlocked"]],
+                ["bm", "Building Manager", "room unlocked", "av"]],
 
                 ["Other",
                  ["other"]]
@@ -52,7 +52,7 @@ groupings = [
 
 # Converting Array to CSV:
 
-with open("../data/buckets.csv", 'w', newline='') as f:
+with open(r"C:\dev\CAVR-FuzzyMatching\data\groupings.csv", 'w', newline='') as f:
     writer = csv.writer(f)
     writer.writerows(groupings)
 
