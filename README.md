@@ -1,6 +1,6 @@
-![Python](https://shields.io)
-![Pandas 3.11](https://shields.io)
-![RapidFuzz](https://shields.io)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white&color=blue)
+![Pandas](https://img.shields.io/badge/Pandas-purple?logo=pandas&logoColor=white)
+![RapidFuzz](https://img.shields.io/badge/RapidFuzz-blue)
 
 # CAVR Fuzzy Buckets
 #### sorting alorithm for UW Madison's Campus and Visitor Relations (CAVR) logged contacts
