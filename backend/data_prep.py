@@ -75,7 +75,7 @@ processed_df["Total Count"] =  calls_count + contact_count
 # Goes through each row's "All Inquiries" column and separate the data points and count
 for index, each_row in processed_df.iterrows():
 
-    inquiry_list = each_row["All Inquiries"].split(", ")
+    inquiry_list = each_row["All Inquiries"].split(",")
     inquiry_count_list = []
 
     for inquiry in inquiry_list:
