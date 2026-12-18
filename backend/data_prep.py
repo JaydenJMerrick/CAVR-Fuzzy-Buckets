@@ -26,7 +26,7 @@ LOCATION_NAME = "location name not found"
 
 # TODO: Read Data from file & Convert to df
 #    Note: This may have to be redone to speak to the HTML interface API. For now, this is just reading from the current folder
-raw_data_df = pd.read_csv("../data/Sample Daily Contact Log - Union South.csv") 
+raw_data_df = pd.read_csv(r"C:\dev\CAVR-FuzzyMatching\data\Sample Daily Contact Log - Union South.csv") 
 # raw_data_df = pd.read_csv("Daily Contact Log -- Testing.csv") # for testing :P
 
 
@@ -49,7 +49,7 @@ processed_df = processed_df[1:]  # Removes the first row, which is now the heade
 # print(processed_df.iloc[:10, :]) # for tests
 
 # Removes all whitespace & lowercase everything
-processed_df = processed_df.applymap(lambda x: x.strip().lower() if isinstance(x, str) else x) 
+processed_df = processed_df.map(lambda x: x.strip().lower() if isinstance(x, str) else x) 
 
 ####################################
 # SECTION: Combining data columns with pandas
@@ -104,7 +104,7 @@ for index, each_row in processed_df.iterrows():
 # print(processed_df[["All Inquiries", "Inquiry Count List"]].tail(10))  # Print the first 10 rows for testing
 
 # Creates/overwrite test-output.txt
-with open("test-output.txt", "w", encoding="utf-8") as file:
+with open(r"C:\dev\CAVR-FuzzyMatching\data\test-output.txt", "w", encoding="utf-8") as file:
     input_to_write = processed_df # this file will be exchanged often for testing purposes
     file.write(input_to_write.to_string()) 
     
