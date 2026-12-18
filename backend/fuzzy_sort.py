@@ -26,7 +26,7 @@ import ast
 ####################################
 
 processed_df = data_prep.processed_df
-buckets_df = pd.read_csv('../data/buckets.csv', header=None).values.tolist()
+buckets_df = pd.read_csv(r'C:\dev\CAVR-FuzzyMatching\data\groupings.csv', header=None).values.tolist()
 
 ####################################
 # SECTION: Creating array for sorted inquiries
@@ -63,7 +63,7 @@ for inquiry_and_count_array in processed_df['Inquiry Count List']:
                     break  # Stop checking other keywords for this inquiry once a match is found
             
 
-print(sorted_inquiries["Microwave"])
-with open("test-final-output.csv", "w", encoding="utf-8") as file:
+# print(sorted_inquiries["Microwave"])  # For testing purposes, print the sorted inquiries for the "microwave" bucket
+with open(r"C:\dev\CAVR-FuzzyMatching\data\test-final-output.csv", "w", encoding="utf-8") as file:
     input_to_write = pd.DataFrame(sorted_inquiries.items(), columns=["Bucket Name", "Count and Inquiries"]) # this file will be exchanged often for testing purposes
     file.write(str(input_to_write))
