@@ -1,5 +1,6 @@
-# Ignore pycache
+# Ignore pycache & .vscode folders
 __pycache__/
+.vscode/
 
 # Ignore all internal data
 data/
