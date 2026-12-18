@@ -1,0 +1,8 @@
+# Ignore pycache
+__pycache__/
+
+# Ignore all internal data
+data/
+
+# Ignoring legacy code
+backend/hard_cluster.py

@@ -1,0 +1,86 @@
+/* Styles for the CAVR Fuzzy Bucket HTML 
+*
+* Author: Jayden Merrick, Jaydenjmerrick@gmail.com
+* 
+*/
+
+/* Body of the website. */
+body {
+    background-color: #da4a4a;
+    font-family: "Red Hat Display", sans-serif;
+    color: #fff8f8;
+}
+
+/* Fuzzy Badger image on the homescreen */
+.fuzzy-badger {
+    width: 90%;
+    margin-left: 20px;
+    max-width: 230px;
+}
+
+h1 {
+    font-size: 55px;
+    font-style: italic;
+    text-align: right;
+    margin-top: 10%;
+    font-weight: bold;
+}
+
+/* container for title and fuzzy badger image on homescreen */
+.container-title {
+    align-content: center;
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Creates two equal-width columns */
+    align-items: center;            /* Vertically centers both items */
+    margin: 0 auto 0 auto;
+    max-width: 1000px
+}
+
+/* sub title text on homescreen */
+h5 {
+    font-size: 150%;
+    margin: 3% 3% 0 3%;
+}
+
+/* buttons on homescreen */
+button {
+    font-family: "Red Hat Display", sans-serif;
+    background-color: #fbc0c0;
+    color: #da4a4a;
+    font-size: 16px;
+    padding: 2%;
+    font-weight: bold;
+    border: none;
+    margin: 3% auto 3% auto;
+    
+    &:hover{
+        background-color: #ff7575;
+        cursor: pointer;
+    }
+}
+
+.container-buttons {
+    margin: 0 auto 0 auto;
+    max-width: 500px;
+}
+
+
+#drag_and_drop {
+    margin-left:auto; 
+    margin-right: auto; 
+    background-color: #fbc0c0; 
+    width: 500px; 
+    height: 250px;
+    padding-top: 20%;
+    /* for the text inside the drop box */
+    font-family: "Red Hat Display", sans-serif;
+    text-align: center;
+    font-size: 30px;
+    transition: background-color 0.3s ease-in-out;
+    color: #7a3535;
+    
+    /* cursor hover */
+    &:hover {
+        background-color: #ff7575;
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        
+        <!-- Fonts for CSS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+        
+        <!-- Style Sheet (CSS) -->
+        <link rel="stylesheet" href="styles.css">
+
+    </head>
+    <body>
+        <div class="container-title">
+            <h1>Fuzzy Bucket Algorithm</h1>
+            <img class="fuzzy-badger" src="fuzzy-badger.png" alt="fuzzy badger">
+        </div>
+        
+        <h5>Cleans, counts, and sorts data from the CAVR “Daily Log” - a collection of all inquirues asked to our Information Guides during operating hours.</h5>
+        
+        <div class="container-buttons">
+            <button>Tutorial</button>
+            <button>Testing Data</button>
+            <button>Change Key</button>
+            </div>
+        <div id="drag_and_drop">
+            <p>Drop Daily Log CSV File</p>
+        </div>
+        <input type="file" id="file-input" style="display: none;">
+
+        <script>    
+    
+            // Gets the Drag and Drop from html
+            const dropZone = document.getElementById('drag_and_drop');
+
+            // Makes event for the "dragging" of the file
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+
+            // Makes event for the "dropping" of the file
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                // Get the file and give it to the upload function
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    uploadFile(files[0]);
+                }
+            });
+
+            function uploadFile(file) {
+
+                // This is merely for testing purposes
+                console.log("File Captured: ", file.name);
+
+                // Putting file into a form 
+                const formData = new FormData();
+                formData.append("csv_file", file);
+                
+                // This should ensure that our python can be on netlify
+                // const uploadUrl = '/.netlify/functions/fuzzy';
+                
+                const uploadUrl = 'http://127.0.0.1:5000/upload';
+
+                fetch(uploadUrl, {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => {
+                    // For status
+                    if(!response.ok) {
+                        throw new Error("HTTP error! Status: ${response.status}");
+                    }
+
+                    // The returned data to display 
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("File Captured: ", file.name);
+
+                    //Graphs:: 
+
+                })
+                .catch(error => {
+                    console.error("Error with fetch: ", error);
+                });
+            }
+
+
+        </script>
+        
+        <p>Updated 11/24/26 </p>
+    </body>
+</html>
