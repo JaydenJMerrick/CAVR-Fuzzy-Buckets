@@ -8,4 +8,4 @@ data/
 backend/hard_cluster.py
 
 # Ignoring test files
-backend/see_csv.py
+backend/see_buckets.py
