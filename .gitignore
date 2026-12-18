@@ -4,5 +4,8 @@ __pycache__/
 # Ignore all internal data
 data/
 
-# Ignoring legacy code
+# Ignore legacy code
 backend/hard_cluster.py
+
+# Ignoring test files
+backend/see_csv.py
