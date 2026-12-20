@@ -51,16 +51,22 @@ for inquiry_and_count_array in processed_df['Inquiry Count List']:
         inquiry = item[0] # this is the inquiry text (ex. "wiscard")
         count = item[1]  # this is the count of the inquiry (ex. 3)
 
+        most_similar_bucket_name = "Other" # Default bucket name if no match is found
+        max_similarity = 80.0  # Default similarity threshold
         # Iterate through each bucket item to compare to current inquiry
         for bucket in buckets_df:
             bucket_name = bucket[0]
             keywords = ast.literal_eval(bucket[1])
             for keyword in keywords:
                 similarity = fuzz.partial_ratio(inquiry, keyword)
-                if similarity > 80.0:   # Adjust the threshold as needed
-                    sorted_inquiries[bucket_name][0] += count
-                    sorted_inquiries[bucket_name][1].append(inquiry)
-                    break  # Stop checking other keywords for this inquiry once a match is found
+                if (similarity > 80.0) and (similarity > max_similarity):   # Adjust the threshold as needed
+                    # saving the most similar bucket name and the max similarity score
+                    most_similar_bucket_name = bucket_name
+                    max_similarity = similarity 
+
+        sorted_inquiries[most_similar_bucket_name][0] += count
+        sorted_inquiries[most_similar_bucket_name][1].append(inquiry)
+
             
 
 # print(sorted_inquiries["Microwave"])  # For testing purposes, print the sorted inquiries for the "microwave" bucket
