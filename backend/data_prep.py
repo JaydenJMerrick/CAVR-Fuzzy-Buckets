@@ -21,6 +21,14 @@ import pandas as pd
 LOCATION_NAME = "location name not found" 
 
 ####################################
+# SECTION: Define function remove_x:
+# This function removes the letter 'x' from a integer.
+# Parameter: String with number and x. (Ex "string 2x", "string x2", "stringx2", "stringx2")
+# Returns: Interger and string without the x. (Ex "string 2", "string 2", "string 2", "string 2")
+####################################
+
+
+####################################
 # SECTION: Read file and read location name
 ####################################
 
@@ -79,26 +87,38 @@ for index, each_row in processed_df.iterrows():
     inquiry_count_list = []
 
     for inquiry in inquiry_list:
-        # Check if the inquiry has a count in parentheses or at the end of the string
-        count = 1  # Default count is 1
-        if "(" in inquiry and ")" in inquiry:
-            count_str = inquiry.split("(")[-1].split(")")[0]
-            try:
-                count = int(count_str)
-            except ValueError:
-                pass  # Keep default count if conversion fails
-            inquiry = inquiry.split("(")[0].strip()  # Remove the count from the inquiry
-        elif any(char.isdigit() for char in inquiry):
-            # Check for counts at the end of the string (ex. "lost and found x2" or "wiscardx2")
-            parts = inquiry.rsplit("x", 1)
-            if len(parts) == 2:
-                try:
-                    count = int(parts[1])  # Get the number after 'x'
-                    inquiry = parts[0].strip()  # Remove the count from the inquiry
-                except ValueError:
-                    pass  # Keep default count if conversion fails
+        letters = [] # List to store valid letters from the inquiry
+        numbers = [] # List to store numbers from the inquiry
+
+        # enumerates the inquiry and checks each character.
+        for i, char in enumerate(inquiry):
+
+            # Checks if character is a digit
+            if char.isdigit():
+                numbers.append(char)
+
+            # Checks if character is an invalid letter such as parentheses or spaces
+            #   Note: The decision was made to remove parathese for a better fuzzy match.
+            elif char == "(" or char == ")" or char == " ":
+                continue
+
+            # Check if character is 'x' and if it is preceded or followed by a number
+            elif char.lower() == 'x':
+                number_before_x = i - 1 >= 0 and inquiry[i - 1].isdigit()
+                number_after_x = i + 1 < len(inquiry) and inquiry[i + 1].isdigit()
+                if (number_before_x or number_after_x):
+                    continue
+
+            # Character must be a valid letter, so we add it to the letters list
+            else:
+                letters.append(char)
+
+        inquiry = ''.join(letters).strip() # combines the letters back into a string 
+        count = int(''.join(numbers)) if numbers else 1 # combines the numbers back into a string and converts to int, defaulting to 1 if no number is found
+
         inquiry_count_list.append([inquiry, count])
-    
+
+    # Adds the compelte inquiry and count list to the dataframe in a new column called "Inquiry Count List"
     processed_df.at[index, "Inquiry Count List"] = str(inquiry_count_list)
 
 # print(processed_df[["All Inquiries", "Inquiry Count List"]].tail(10))  # Print the first 10 rows for testing
