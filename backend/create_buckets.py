@@ -38,13 +38,31 @@ groupings = [
              ["wiscard", "wiscard office"]],
 
              ["UW Directory",
-              ["uwd", "directory"]],
+              ["uwd", "directory", "uwda", "da search"]],
 
               ["Microwave",
                ["microwave"]],
 
                ["Building Manager",
-                ["bm", "Building Manager", "room unlocked", "av"]],
+                ["bm", "Building Manager", "room unlocked", "av", "unlock", "catering", "audio visual", "flyer", "poster", "tv", "tv schedule", "packer game", "badger game", "brewers game", "football", "basketball", "volleyball", "baseball", "soccer", "hockey", "health room"]],
+
+                ["CESO",
+                 ["ceso", "room reservation"]],
+
+                 ["CESO",
+                  ["ceso", "room reservation"]],
+
+                  ["Hospital",
+                   ["hospital", "uhs", "clinic", "uw health", "medical records"]],
+
+                   ["Supplies",
+                     ["printer", "paper", "stapler", "tape", "pen", "marker", "pencil", "tissue", "charger", "bandaid"]],
+
+                     ["UW Departments",
+                      ["bursars", "admissions", "housing", "doit", "transportation", "bus pass", "fin aid", "financial aid", "iss", "physical plant", "oar", "bookstore"]],
+
+                      ["Union",
+                       ["union south", "memorial union", "mu", "us", "south cantina", "prarie fire", "sett", "the sett", "rath", "hr", "membership", "badger market", "titu", "garage", "art gallery", "ticket booth", "info lab", "rathskeller", "bbq", "brat", "naan stop", "daily scoop", "strada", "carte", "ginger root", "credit union", "atm", "marquee", "badger bash", "terrace", "peets", "ping pong", "rock wall", "rock climbing", "piano", "bathroom", "restroom", "loading dock", "bowling"]],  
 
                 ["Other",
                  ["other"]]
