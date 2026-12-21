@@ -67,7 +67,13 @@ for inquiry_and_count_array in processed_df['Inquiry Count List']:
         sorted_inquiries[most_similar_bucket_name][0] += count
         sorted_inquiries[most_similar_bucket_name][1].append(inquiry)
 
-            
+####################################
+# SECTION: Sum all inquiry counts for each bucket
+# This section will create a new bucket called "Total Inquiries" which will sum all the inquiries from each bucket.
+####################################
+
+total_inquiries_count = sum(bucket[0] for bucket in sorted_inquiries.values()) # iterates through each buckets total (bucket[0]) and sums them together
+sorted_inquiries["Total Inquiries"] = [total_inquiries_count, []]  # add the total inquiries count to the sorted_inquiries dictionary with an empty list for inquiries
 
 # print(sorted_inquiries["Microwave"])  # For testing purposes, print the sorted inquiries for the "microwave" bucket
 with open(r"C:\dev\CAVR-FuzzyMatching\data\test-final-output.csv", "w", encoding="utf-8") as file:
